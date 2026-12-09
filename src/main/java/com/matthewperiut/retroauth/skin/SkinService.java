@@ -3,7 +3,6 @@ package com.matthewperiut.retroauth.skin;
 import com.matthewperiut.retroauth.RetroAuth;
 import com.matthewperiut.retroauth.profile.GameProfile;
 import com.matthewperiut.retroauth.profile.PlayerProfile;
-import com.matthewperiut.retroauth.profile.provider.MineToolsProfileProvider;
 import com.matthewperiut.retroauth.profile.provider.MojangProfileProvider;
 import com.matthewperiut.retroauth.profile.provider.ProfileProvider;
 import com.matthewperiut.retroauth.skin.data.PlayerEntitySkinData;
@@ -24,7 +23,7 @@ public class SkinService {
     private static final SkinService INSTANCE = new SkinService();
     private final ConcurrentMap<String, ReentrantLock> locks = new ConcurrentHashMap<>();
     private final Map<String, PlayerProfile> profiles = new HashMap<>();
-    private final List<ProfileProvider> providers = List.of(new MineToolsProfileProvider(), new MojangProfileProvider());
+    private final List<ProfileProvider> providers = List.of(new MojangProfileProvider());
 
     public static SkinService getInstance() {
         return INSTANCE;

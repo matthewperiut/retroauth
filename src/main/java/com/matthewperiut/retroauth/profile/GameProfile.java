@@ -119,6 +119,7 @@ public class GameProfile {
      * Helper method to parse the Base64-encoded texture value.
      */
     private JsonObject parseTextureData() {
+        if (textureValue == null) return null; // profile without textures property
         try {
             String decodedData = new String(Base64.getDecoder().decode(textureValue));
             JsonObject json = JsonParser.parseString(decodedData).getAsJsonObject();
